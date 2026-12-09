@@ -38,5 +38,13 @@ resource "aws_fsx_s3_access_point_attachment" "fsx_s3_access_point_attachments" 
       }
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
